@@ -13,8 +13,8 @@ assets/img/          wordmark, partner logos, favicon
 .github/workflows/   pages.yml: deploys the repo root to GitHub Pages
 ```
 
-Every path in the page is relative, so the site works from a custom domain or from
-the `<owner>.github.io/marketing-site/` subpath.
+Every path in the page is relative, so the site works at the domain root or under a
+subpath.
 
 ## Preview
 
@@ -26,24 +26,40 @@ python3 -m http.server 4100
 
 Then open http://localhost:4100.
 
-## Hosting: GitHub Pages, optionally behind CloudFront
+## Hosting: GitHub Pages at www.myexpressquote.com
 
-1. Deploys run from `.github/workflows/pages.yml` on every push to `main` (or by hand
-   from the Actions tab). In the repo's **Settings → Pages**, set **Source** to
-   **GitHub Actions** once; until then the workflow's deploy step fails.
-2. Custom domain: add a `CNAME` file at the repo root containing just the hostname
-   (e.g. `www.example.com`) and set the same custom domain in **Settings → Pages**,
-   then point DNS at Pages. If the two don't match, Pages answers 404.
-3. Pages already serves through its own CDN with free HTTPS, so CloudFront is
-   optional. It's worth it for AWS-side routing (e.g. sending `/users/*` to the app),
-   a WAF or custom headers. If you use it: origin `<owner>.github.io` over HTTPS,
-   redirect viewers to HTTPS, and keep the `CNAME` file and Pages custom domain set
-   to the hostname viewers use.
+Live at **https://www.myexpressquote.com**; `myexpressquote.com` redirects there.
+
+1. **Deploys:** `.github/workflows/pages.yml` deploys the repo root on every push to
+   `main` (or by hand from the Actions tab). **Settings → Pages → Source** is set to
+   **GitHub Actions**. It's the only deploy workflow; don't add GitHub's starter
+   `static.yml` back. Its `actions/checkout@v4` can't fetch this repo's 64-character
+   (SHA-256) commit IDs, so it fails every time.
+2. **Custom domain:** set in **Settings → Pages → Custom domain**
+   (`www.myexpressquote.com`). With an Actions deploy, GitHub ignores a `CNAME` file
+   in the repo, so there isn't one. Once the certificate is issued, tick
+   **Enforce HTTPS** on the same screen.
+3. **DNS (GoDaddy):**
+
+   | Type  | Name  | Value |
+   |-------|-------|-------|
+   | A     | `@`   | `185.199.108.153` |
+   | A     | `@`   | `185.199.109.153` |
+   | A     | `@`   | `185.199.110.153` |
+   | A     | `@`   | `185.199.111.153` |
+   | CNAME | `www` | `express-quote.github.io` |
+   | CNAME | `app` | the Render service's `….onrender.com` host (the Rails app) |
+
+   GoDaddy can't put a CNAME or ALIAS on `@`, hence the A records. Point `www`
+   straight at `express-quote.github.io`, not at `@`: that's what GitHub checks
+   before it issues the HTTPS certificate for `www`.
+4. **CloudFront is optional.** Pages already serves through its own CDN with free
+   HTTPS. CloudFront is worth adding only for AWS-side routing, a WAF or custom
+   headers. If you add it, use origin `express-quote.github.io` over HTTPS, redirect
+   viewers to HTTPS, and keep the Pages custom domain set to the hostname viewers use.
 
 ## Not wired up yet
 
-- Custom domain: none yet, so there's no `CNAME` file; the site is served at
-  `<owner>.github.io/marketing-site/`.
 - `#start` (6 "See a real quote" / "Apply for a spot in the program" buttons): the
   demo-quote signup.
 - `#partners` ("EQ Preferred for partners" in the footer).
