@@ -71,7 +71,5 @@ Live at **https://www.myexpressquote.com**; `myexpressquote.com` redirects there
 - The footer's contact email and phone, and the "Contact us" block on `privacy.html` and
   `terms.html`, read `[contact email]` / `[contact phone]`.
 - "Read the full case study" points back to `#case`; there's no separate page yet.
-- Simon's headshot is a grey "Photo" circle in the case study. A photo is coming:
-  put it in `assets/img/` and replace the circle's "Photo" placeholder with an `<img>`.
 
 The two "Log in" links go to `https://app.myexpressquote.com/users/sign_in`.
