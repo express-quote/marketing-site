@@ -58,11 +58,18 @@ Live at **https://www.myexpressquote.com**; `myexpressquote.com` redirects there
    headers. If you add it, use origin `express-quote.github.io` over HTTPS, redirect
    viewers to HTTPS, and keep the Pages custom domain set to the hostname viewers use.
 
+## Links into the app
+
+- "See a real quote" (header, hero, pricing, the blue band): the demo account's landing
+  page, `https://app.myexpressquote.com/q/demo-roofing`.
+- "Start your 7-day free trial": `https://app.myexpressquote.com/start?plan=software_monthly`
+  (sign-up, then Stripe Checkout with the trial; the plan can be switched to annual there).
+- "Apply for the Growth Program": `https://app.myexpressquote.com/apply`.
+
 ## Not wired up yet
 
-- `#start` (6 "See a real quote" / "Apply for a spot in the program" buttons): the
-  demo-quote signup.
-- `#partners` ("EQ Preferred for partners" in the footer).
+- The footer's contact email and phone, and the "Contact us" block on `privacy.html` and
+  `terms.html`, read `[contact email]` / `[contact phone]`.
 - "Read the full case study" points back to `#case`; there's no separate page yet.
 - Simon's headshot is a grey "Photo" circle in the case study. A photo is coming:
   put it in `assets/img/` and replace the circle's "Photo" placeholder with an `<img>`.
