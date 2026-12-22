@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New roofer setup guide | Express Quote</title>
+<meta name="description" content="A step-by-step guide, with screenshots, for a roofing company signing up to ExpressQuote: starting the free trial, the ten setup steps, uploading price sheets for Claude to read, the account check with three test quotes, ExpressQuote's review and the guided tour.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d141e);--ink:light-dark(#131c2b,#e7ecf3);--soft:light-dark(#4b5668,#a7b2c2);--line:light-dark(#e2e7ee,#233041);--panel:light-dark(#f3f6fa,#141e2c);--blue:light-dark(#0a7fc2,#52bdf2);--red:light-dark(#c62f2f,#ff7b7b);--amber:light-dark(#a86f00,#ffc54d);--green:light-dark(#18794e,#5fd49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%;height:auto}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{background:#131c2b;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,5vw,64px))}
+.hero .wrap{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+.brand{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:28px}
+.brand b{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#36b3f0,#0a7fc2);display:grid;place-items:center;font-size:15px}
+.brand i{font-style:normal;color:#5cc6f7}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:#c3cede;margin:0 0 12px;max-width:52ch}
+.hero img{border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:block}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0;padding:0;list-style:none}
+.flow li{background:#1f2c40;border:1px solid #2d3d55;border-radius:999px;padding:5px 12px;font-size:13.5px;color:#dfe7f2}
+.flow li.on{background:#0a7fc2;border-color:#0a7fc2;color:#fff}
+.toc{border-bottom:1px solid var(--line);padding-block:14px}
+.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--panel)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--blue);color:#fff;outline:none}
+section{border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.12;margin:0 0 6px;letter-spacing:-.015em}
+h3{font-size:19px;margin:28px 0 6px}
+.kicker{color:var(--blue);font-weight:600;font-size:14px;margin:0 0 6px}
+.text{max-width:70ch}
+.text p,.text ul,.text ol{margin:8px 0}
+.text li{margin:4px 0}
+figure{margin:20px 0 4px}
+figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(19,28,43,.08);background:#fff}
+figcaption{color:var(--soft);font-size:14px;margin-top:8px}
+.pair{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.email img{max-width:640px}
+.note{background:var(--panel);border-left:4px solid var(--blue);border-radius:6px;padding:12px 16px;margin:16px 0;max-width:70ch}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px}
+.steps b{display:block}
+.flag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.stop{background:var(--red)}.check{background:var(--amber)}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13.5px}
+.sample{color:var(--soft);font-size:13.5px}
+footer{color:var(--soft);font-size:14px}
+a{color:var(--blue)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/" aria-label="Express Quote home"><svg width="30" height="25" viewBox="0 0 116 96" aria-hidden="true" style="flex:none"><path d="M3 0h40l37 48H38z" fill="#4D86FF"></path><path d="M38 48h42L43 96H3z" fill="#1554F8"></path><path d="M89 0h25L94 28 79 10z" fill="#80AAFA"></path><path d="M94 68l20 28H89L79 86z" fill="#4D86FF"></path></svg><span>Express Quote</span></a>
+      <h1>Set up your roofing company on ExpressQuote</h1>
+      <p>From free trial to your first homeowner quote: ten short steps that save as you go, Claude filling in prices from your own paperwork, and a check of three test quotes before anything goes to a homeowner.</p>
+      <p>You can stop at any point and come back; everything is saved.</p>
+      <ul class="flow">
+        <li>Start the trial</li><li>Ten setup steps</li><li>Send it to us</li><li class="on">Account check</li><li>Our review</li><li>You're live</li>
+      </ul>
+    </div>
+    <img src="img/r21-account-check.webp" width="2560" height="1720" alt="The account check page: flags to fix, Claude's review, and three test quotes priced on the roofer's settings">
+  </div>
+</header>
+
+<nav class="band toc" aria-label="Sections">
+  <div class="wrap scroll">
+    <a href="#trial">1. Start the trial</a><a href="#setup-page">2. The setup page</a><a href="#materials">3. Materials and paperwork</a><a href="#hand-off">4. Hand a step on</a><a href="#other-steps">5. The other steps</a><a href="#locked">6. While you set up</a><a href="#send">7. Send it and the account check</a><a href="#changes">8. If we ask for changes</a><a href="#live">9. You're live</a><a href="#checks">What we check</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="trial">
+  <div class="wrap">
+    <p class="kicker">Step 1</p>
+    <h2>Start the free trial from the pricing page</h2>
+    <div class="text">
+      <ol>
+        <li>On the ExpressQuote website, click <b>Start free trial</b> on the monthly ($100/mo) or annual ($1,000/yr) plan.</li>
+        <li>Create your login with your email and a password.</li>
+        <li>Fill in your company: name, contact email, phone, website and business address. Check the plan, then click <b>Create Company &amp; Start Free Trial</b>.</li>
+        <li>Stripe's secure page asks for your card. Nothing is charged for 7 days, and you can cancel before then and pay nothing.</li>
+      </ol>
+    </div>
+    <div class="pair">
+      <figure><img src="img/r01-pricing.webp" width="2560" height="1720" loading="lazy" alt="Pricing page with the monthly and annual plans"><figcaption>The two plans, each with a 7-day free trial.</figcaption></figure>
+      <figure><img src="img/r02-sign-up.webp" width="2560" height="1720" loading="lazy" alt="Sign-up form"><figcaption>Create your login.</figcaption></figure>
+    </div>
+    <figure><img src="img/r03-company.webp" width="2560" height="1720" loading="lazy" alt="Set up your company form with the plan chosen"><figcaption>Your company details and plan. Stripe's card page comes next.</figcaption></figure>
+    <h3>We email you the setup link</h3>
+    <div class="text"><p>Once your trial starts, we email the account owner a link to the setup, so you can come back to it from any device.</p></div>
+    <figure class="email"><img src="img/r04-welcome-email.webp" width="1520" height="515" loading="lazy" alt="The welcome email with a Start setting up link"><figcaption>The setup email.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="setup-page">
+  <div class="wrap">
+    <p class="kicker">Step 2</p>
+    <h2>Work through ten steps that save as you go</h2>
+    <div class="text">
+      <p>The setup page lists the ten steps on the left, with a progress bar along the top. Each step saves straight into your account settings when you click <b>Save and continue</b>. A tick shows it's done, and you can go back to any step.</p>
+      <ul>
+        <li><b>Step 1, Company:</b> type your website and click <b>Pull my brand</b>. We read your logo, colours and Google rating off your site, and you choose what to keep. Add your team at the bottom. Each person gets an email to set a password.</li>
+        <li><b>Step 2, Your three roofs:</b> name your Good, Better and Best options the way you'd say them to a homeowner, and pick the one you recommend.</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <figure><img src="img/r05-step-company.webp" width="2560" height="1720" loading="lazy" alt="Step 1, Company"><figcaption>Step 1: your details, brand and team.</figcaption></figure>
+      <figure><img src="img/r06-step-roofs.webp" width="2560" height="1720" loading="lazy" alt="Step 2, Your three roofs"><figcaption>Step 2: the three options every quote offers.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="materials">
+  <div class="wrap">
+    <p class="kicker">Step 3</p>
+    <h2>Upload a price sheet and let Claude fill in your costs</h2>
+    <div class="text">
+      <p>On <b>Materials</b> and <b>Labor</b> you can type your costs, or have them filled in from paperwork you already have.</p>
+      <ol>
+        <li>Under <b>Fill this in from your paperwork</b>, choose what it is (supplier bid, price sheet, material order or estimate), pick the file and click <b>Read it</b>. PDFs, photos, Excel sheets and CSVs all work.</li>
+        <li>In about a minute Claude lists each line it matched to your price list: what you pay now, the price from your paperwork, and the line it came from.</li>
+        <li><b>Check anything highlighted in yellow.</b> Claude converted the unit there; for example, a price per square divided by 3 to get a price per bundle.</li>
+        <li>Untick anything you don't want, then click <b>Use these prices</b>. Lines it couldn't match are listed underneath for you to look at.</li>
+      </ol>
+      <p>The <b>price per square</b> card shows what a sample 33-square roof would cost you and what you'd charge at your margin, for each option. It updates as you type.</p>
+    </div>
+    <figure><img src="img/r07-step-materials.webp" width="2560" height="1720" loading="lazy" alt="Materials step with the upload card and price per square card"><figcaption>Materials: upload paperwork at the top, and see the price per square update as you go.</figcaption></figure>
+    <div class="pair">
+      <figure><img src="img/r08-documents-read.webp" width="2560" height="1720" loading="lazy" alt="Prices Claude read from an ABC Supply price sheet"><figcaption>What Claude read. The yellow row is a converted unit to check.</figcaption></figure>
+      <figure><img src="img/r09-price-preview.webp" width="2560" height="1720" loading="lazy" alt="Prices filled in, with the price per square"><figcaption>After <b>Use these prices</b>.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hand-off">
+  <div class="wrap">
+    <p class="kicker">Step 4</p>
+    <h2>Hand a step to your supplier rep, office manager or crew lead</h2>
+    <div class="text">
+      <p>Click <b>Hand this step to someone</b> on any step that has no logins or card details in it. Type their email and click <b>Send</b>. They get a link to that one step and don't need an account. The link works for two weeks.</p>
+      <p>The step list shows who has it. When they save it, it's ticked off with their name, and you can still fill it in yourself or click <b>Take it back</b>.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="img/r10-hand-off.webp" width="2560" height="1720" loading="lazy" alt="Handing the Materials step to a supplier rep"><figcaption>Handing Materials to the supplier rep.</figcaption></figure>
+      <figure><img src="img/r17-teammate-link.webp" width="2560" height="1720" loading="lazy" alt="The page a teammate sees from the link"><figcaption>What they see from the link: that step only.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="other-steps">
+  <div class="wrap">
+    <p class="kicker">Step 5</p>
+    <h2>Finish the other steps</h2>
+    <div class="tbl">
+      <table class="stack">
+        <thead><tr><th>Step</th><th>What you decide</th></tr></thead>
+        <tbody>
+          <tr><td>4. Labor</td><td>What you pay your crews per square by pitch, and the extras: ridge and starter install, low slope, two-storey, second layer, dumpster and permit. You can upload a crew rate sheet here too.</td></tr>
+          <tr><td>5. Add-ons</td><td>Chimney flashing (light, medium, heavy), skylights, gutters and gutter guards, plus your own. Enter what you charge and what it costs you. Homeowners only see the price.</td></tr>
+          <tr><td>6. Margin and tax</td><td>Your margin on every quote, sales tax on materials, and the instant price per square that homeowners see in seconds while the detailed measurement runs.</td></tr>
+          <tr><td>7. Getting paid</td><td>Your payment schedule, the online reservation deposit, connecting Stripe, financing, and the savings homeowners can claim.</td></tr>
+          <tr><td>8. How quotes go out</td><td>Whether homeowners see an instant price first, whether exact quotes go out automatically or wait for you to check them, and follow-ups.</td></tr>
+          <tr><td>9. Measurement and tools</td><td>How roofs are measured and the tools you already use.</td></tr>
+          <tr><td>10. Go-live</td><td>Your look, headline, story and photos, the Google review and booking calendar homeowners see, your contract, and website access so we can add the quote button to your site.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pair">
+      <figure><img src="img/r11-step-labor.webp" width="2560" height="1720" loading="lazy" alt="Labor step"><figcaption>Labor.</figcaption></figure>
+      <figure><img src="img/r12-step-add-ons.webp" width="2560" height="1720" loading="lazy" alt="Add-ons step"><figcaption>Add-ons: a price, and what it costs you.</figcaption></figure>
+      <figure><img src="img/r13-step-margin.webp" width="2560" height="1720" loading="lazy" alt="Margin and tax step"><figcaption>Margin, tax and instant prices.</figcaption></figure>
+      <figure><img src="img/r14-step-getting-paid.webp" width="2560" height="1720" loading="lazy" alt="Getting paid step"><figcaption>Getting paid.</figcaption></figure>
+      <figure><img src="img/r15-step-quotes-out.webp" width="2560" height="1720" loading="lazy" alt="How quotes go out step"><figcaption>How quotes go out.</figcaption></figure>
+      <figure><img src="img/r16-step-go-live.webp" width="2560" height="1720" loading="lazy" alt="Go-live step"><figcaption>Go-live.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="locked">
+  <div class="wrap">
+    <p class="kicker">Step 6</p>
+    <h2>Leads and quotes open once we've checked your setup</h2>
+    <div class="text">
+      <p>Until ExpressQuote approves your setup, your account opens on the setup page. You can use your settings and billing, but Leads, Quotes and the rest of the app send you back to setup with a note. This keeps a wrong price from reaching a homeowner.</p>
+      <p>Teammates who sign in before then see a page saying the account isn't open yet.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="img/r18-locked.webp" width="2560" height="1720" loading="lazy" alt="Redirected to setup with a note"><figcaption>Clicking Leads before approval brings you back to setup.</figcaption></figure>
+      <figure><img src="img/r19-locked-settings.webp" width="2560" height="1720" loading="lazy" alt="Settings page with a locked banner"><figcaption>Settings stay open, with a reminder at the top.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="send">
+  <div class="wrap">
+    <p class="kicker">Step 7</p>
+    <h2>Send it to us, and see three test quotes on your prices</h2>
+    <div class="text">
+      <p>When all ten steps are ticked, click <b>Send it to ExpressQuote</b>. Within about a minute we:</p>
+      <ul>
+        <li>price three typical roofs on your settings, exactly as a homeowner's quote would be: a 22-square walkable ranch, a 32-square steep two-storey, and a 45-square 9/12+ roof with a low-slope porch;</li>
+        <li>run our checks over your prices (listed <a href="#checks">below</a>);</li>
+        <li>have Claude read the whole setup for anything else that would put a wrong price in front of a homeowner.</li>
+      </ul>
+      <p>The <b>Account check</b> page shows all three and updates by itself. <span class="flag stop"></span><b>Red</b> items must be fixed before your account can open. <span class="flag check"></span><b>Amber</b> items are worth a look. Each has a <b>Fix in…</b> button that opens the step to change. When you've fixed something, click <b>Check again</b>.</p>
+      <p>Nothing on this page is sent to anyone. We review it at the same time, usually within one working day.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="img/r20-send.webp" width="2560" height="1720" loading="lazy" alt="All ten steps done and the Send it to ExpressQuote button"><figcaption>Every step ticked: send it.</figcaption></figure>
+      <figure><img src="img/r21a-check-running.webp" width="2560" height="1720" loading="lazy" alt="Account check running"><figcaption>The check runs for about a minute.</figcaption></figure>
+    </div>
+    <figure><img src="img/r22-test-quotes.webp" width="2560" height="1952" loading="lazy" alt="Full account check with flags, Claude's review and three test quotes"><figcaption>The finished check: one to fix (margin under 30%), two to look at, and three test quotes with your cost, price and price per square for each option.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="changes">
+  <div class="wrap">
+    <p class="kicker">Step 8</p>
+    <h2>If we ask for changes, fix them and send it again</h2>
+    <div class="text">
+      <p>If something needs changing, we email you our notes. They also appear at the top of your account check and setup pages. Make the changes in your setup, then click <b>Send it again</b>. The check runs again by itself.</p>
+    </div>
+    <div class="pair">
+      <figure class="email"><img src="img/r23-changes-email.webp" width="1420" height="445" loading="lazy" alt="Email asking for changes"><figcaption>The email with our notes.</figcaption></figure>
+      <figure><img src="img/r24-changes-requested.webp" width="2560" height="1720" loading="lazy" alt="Account check showing the requested changes and Send it again"><figcaption>The same notes on your account check.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="live">
+  <div class="wrap">
+    <p class="kicker">Step 9</p>
+    <h2>You're live, with a two-minute tour</h2>
+    <div class="text">
+      <p>When we approve your setup, we email you and your whole account opens. The first time each person signs in, a short tour points out the Dashboard, Leads, Quotes, Pricing, your quote page and Team. Click <b>Next</b> to move on, or the × to skip it.</p>
+      <p>Everything you set up stays in your settings, so you can change a cost, your margin or a wording later and every new quote follows.</p>
+    </div>
+    <figure class="email"><img src="img/r25-approved-email.webp" width="1484" height="345" loading="lazy" alt="Approval email"><figcaption>The approval email.</figcaption></figure>
+    <div class="pair">
+      <figure><img src="img/r26-tour-start.webp" width="2560" height="1720" loading="lazy" alt="Tour start card on the dashboard"><figcaption>The tour starts on your dashboard.</figcaption></figure>
+      <figure><img src="img/r27-tour-step.webp" width="2560" height="1720" loading="lazy" alt="Tour highlighting Quotes in the menu"><figcaption>Each stop outlines the menu item it describes.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="checks">
+  <div class="wrap">
+    <h2>What the account check looks for</h2>
+    <div class="tbl">
+      <table class="stack">
+        <thead><tr><th>Check</th><th>Level</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Margin under 30%</td><td><span class="flag stop"></span>Must fix</td><td>ExpressQuote's floor for every quote.</td></tr>
+          <tr><td>Instant price per square under 30% margin</td><td><span class="flag check"></span>Check</td><td>Worked out on the 32-square test roof.</td></tr>
+          <tr><td>An add-on under 40% margin, or with no cost</td><td><span class="flag check"></span>Check</td><td>The floor for extras is higher than for the roof.</td></tr>
+          <tr><td>A cost missing on a line quotes use</td><td><span class="flag stop"></span>Must fix for shingles, underlayment, ridge, starter and install labor</td><td>The quote would leave out part of the job.</td></tr>
+          <tr><td>A cost far from the usual for its unit</td><td><span class="flag check"></span>Check</td><td>Often a price per square typed where a price per bundle belongs.</td></tr>
+          <tr><td>A unit Claude converted from your paperwork</td><td><span class="flag check"></span>Check</td><td>Worth confirming the conversion.</td></tr>
+          <tr><td>An option priced below the one under it</td><td><span class="flag stop"></span>Must fix</td><td>Better should never cost less than Good.</td></tr>
+          <tr><td>Metal sold without confirmed pricing</td><td><span class="flag check"></span>Check</td><td>Metal stays off automatic quotes until it's priced.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Claude's review only suggests. It never changes your settings; you decide what to change.</div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Screenshots show a sample company, Summit Ridge Roofing, with example prices.</div></footer>
+
+</body>
+</html>

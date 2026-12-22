@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reviewing new roofer setups | Express Quote</title>
+<meta name="description" content="An admin guide, with screenshots, for ExpressQuote staff reviewing new self-serve roofing companies: the Setups to review queue, the account check with three test quotes and Claude's review, sending a setup back with notes, approving it, and tracking each company's progress.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d141e);--ink:light-dark(#131c2b,#e7ecf3);--soft:light-dark(#4b5668,#a7b2c2);--line:light-dark(#e2e7ee,#233041);--panel:light-dark(#f3f6fa,#141e2c);--blue:light-dark(#0a7fc2,#52bdf2);--red:light-dark(#c62f2f,#ff7b7b);--amber:light-dark(#a86f00,#ffc54d);--green:light-dark(#18794e,#5fd49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%;height:auto}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{background:#131c2b;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,5vw,64px))}
+.hero .wrap{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+.brand{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:28px}
+.brand b{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#36b3f0,#0a7fc2);display:grid;place-items:center;font-size:15px}
+.brand i{font-style:normal;color:#5cc6f7}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:#c3cede;margin:0 0 12px;max-width:52ch}
+.hero img{border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:block}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none;align-items:center}
+.status li{border-radius:6px;padding:4px 10px;font-size:13.5px;font-weight:600}
+.status .arrow{color:#7f8ea5;padding:0;font-weight:400}
+.s-setting{background:#e9edf2;color:#4b5668}.s-review{background:#0a7fc2;color:#fff}.s-changes{background:#ffc107;color:#2b2100}.s-approved{background:#198754;color:#fff}
+.toc{border-bottom:1px solid var(--line);padding-block:14px}
+.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--panel)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--blue);color:#fff;outline:none}
+section{border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.12;margin:0 0 6px;letter-spacing:-.015em}
+h3{font-size:19px;margin:28px 0 6px}
+.kicker{color:var(--blue);font-weight:600;font-size:14px;margin:0 0 6px}
+.text{max-width:70ch}
+.text p,.text ul,.text ol{margin:8px 0}
+.text li{margin:4px 0}
+figure{margin:20px 0 4px}
+figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(19,28,43,.08);background:#fff}
+figcaption{color:var(--soft);font-size:14px;margin-top:8px}
+.pair{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.email img{max-width:640px}
+.note{background:var(--panel);border-left:4px solid var(--blue);border-radius:6px;padding:12px 16px;margin:16px 0;max-width:70ch}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13.5px}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+footer{color:var(--soft);font-size:14px}
+a{color:var(--blue)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/" aria-label="Express Quote home"><svg width="30" height="25" viewBox="0 0 116 96" aria-hidden="true" style="flex:none"><path d="M3 0h40l37 48H38z" fill="#4D86FF"></path><path d="M38 48h42L43 96H3z" fill="#1554F8"></path><path d="M89 0h25L94 28 79 10z" fill="#80AAFA"></path><path d="M94 68l20 28H89L79 86z" fill="#4D86FF"></path></svg><span>Express Quote</span></a>
+      <h1>Reviewing new roofer setups</h1>
+      <p>Every roofer who signs themselves up is checked by us before a quote reaches a homeowner. This is how to find them, read their account check, send a setup back, approve it, and follow each company from sign-up to live.</p>
+      <ul class="status" aria-label="The four statuses, in order">
+        <li class="s-setting">Setting up</li><li class="arrow">→</li><li class="s-review">To review</li><li class="arrow">→</li><li class="s-changes">Changes asked for</li><li class="arrow">→</li><li class="s-approved">Approved</li>
+      </ul>
+    </div>
+    <img src="img/a03-review.webp" width="2560" height="1720" alt="The review page for a new roofer: the account check beside the Decision panel">
+  </div>
+</header>
+
+<nav class="band toc" aria-label="Sections">
+  <div class="wrap scroll">
+    <a href="#who">Who's reviewed</a><a href="#email">1. The email</a><a href="#queue">2. The queue</a><a href="#review">3. Read the setup</a><a href="#send-back">4. Send it back</a><a href="#approve">5. Approve</a><a href="#track">6. Track progress</a><a href="#ai">7. The AI behind it</a><a href="#setup">Setting it up</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="who">
+  <div class="wrap">
+    <h2>Only self-serve sign-ups wait on a review</h2>
+    <div class="text">
+      <p>A company that signs itself up from the website (pricing page → trial → company form) starts <b>locked</b>. The owner and team can use the setup, their settings and billing, but not Leads, Quotes or the rest of the app, until one of us approves it.</p>
+      <p>Not locked:</p>
+      <ul>
+        <li>companies that were on ExpressQuote before this went live;</li>
+        <li>companies we create ourselves from <b>Platform → Companies → New Company</b>, including the demo account.</li>
+      </ul>
+    </div>
+    <div class="tbl">
+      <table class="stack">
+        <thead><tr><th>Status</th><th>Means</th><th>Your move</th></tr></thead>
+        <tbody>
+          <tr><td><span class="status"><span class="s-setting" style="border-radius:6px;padding:2px 8px">Setting up</span></span></td><td>Signed up, still working through the ten steps.</td><td>Nothing yet. Nudge them if they stall.</td></tr>
+          <tr><td><span class="status"><span class="s-review" style="border-radius:6px;padding:2px 8px">To review</span></span></td><td>Sent to us; the account check has run.</td><td>Review it: send it back or approve.</td></tr>
+          <tr><td><span class="status"><span class="s-changes" style="border-radius:6px;padding:2px 8px">Changes asked for</span></span></td><td>We sent it back with notes.</td><td>Wait. It returns to <i>To review</i> when they send it again.</td></tr>
+          <tr><td><span class="status"><span class="s-approved" style="border-radius:6px;padding:2px 8px">Approved</span></span></td><td>Account open; the owner has been emailed.</td><td>Nothing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="email">
+  <div class="wrap">
+    <p class="kicker">Step 1</p>
+    <h2>You're emailed when a setup arrives</h2>
+    <div class="text">
+      <p>When a roofer clicks <b>Send it to ExpressQuote</b>, the reviewers get a <b>New setup to review</b> email with a link straight to it. If they send it again after changes, the subject says <b>Setup sent again</b>.</p>
+      <p>The account check runs at the same time and is on the review page a minute or two later.</p>
+    </div>
+    <figure class="email"><img src="img/a01-review-email.webp" width="1520" height="277" loading="lazy" alt="New setup to review email"><figcaption>The reviewer email.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="queue">
+  <div class="wrap">
+    <p class="kicker">Step 2</p>
+    <h2>Every new company is in Setups to review</h2>
+    <div class="text">
+      <p>In the sidebar, under <b>Platform</b>, open <b>Setups to review</b>. Every self-serve company is listed, with ones waiting on you first.</p>
+      <ul>
+        <li><b>Status:</b> one of the four above.</li>
+        <li><b>Steps:</b> how many of the ten they've done.</li>
+        <li><b>Account check:</b> how many items must be fixed and how many to check, across our checks and Claude's review.</li>
+        <li><b>Sent</b> and <b>Signed up:</b> when.</li>
+      </ul>
+      <p>Search the table, or click a column to sort. Click a company to review it.</p>
+    </div>
+    <figure><img src="img/a02-queue.webp" width="2560" height="1720" loading="lazy" alt="Setups to review table with four companies"><figcaption>One company in each status.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="review">
+  <div class="wrap">
+    <p class="kicker">Step 3</p>
+    <h2>Read the account check, their answers and their paperwork</h2>
+    <div class="text">
+      <p>The left of the page is the same account check the roofer sees:</p>
+      <ul>
+        <li><b>Our checks:</b> red is must fix, amber is worth a look. The grey tag names the setup step it belongs to.</li>
+        <li><b>Claude's review:</b> a summary of the whole setup, plus anything else it found, with a suggestion for each.</li>
+        <li><b>Test quotes:</b> three typical roofs (22, 32 and 45 squares) priced on their settings, with cost, price, price per square and instant price for each option. Sanity-check these against what you'd expect for their market.</li>
+      </ul>
+      <p>On the right:</p>
+      <ul>
+        <li><b>Decision:</b> approve, or send it back.</li>
+        <li><b>Their setup:</b> contact, team, margin and tax, instant prices, supplier, metal, add-ons, payment, how quotes go out, look and contract, and whether they gave us website access.</li>
+        <li><b>Steps:</b> which are done, and who did them if it wasn't the owner.</li>
+        <li><b>Paperwork:</b> each file they uploaded, what Claude read from it, and whether they used it. Click a file to download it.</li>
+      </ul>
+      <p>Buttons at the top open their <b>Company</b> admin page, their full <b>Price list</b> and their public <b>Quote page</b>. <b>Check again</b> re-runs the test quotes and Claude's review against their current settings.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="img/a04-test-quotes.webp" width="2560" height="1720" loading="lazy" alt="Account check and test quotes"><figcaption>Checks, Claude's review and the test quotes.</figcaption></figure>
+      <figure><img src="img/a05-their-setup.webp" width="2560" height="1720" loading="lazy" alt="Their setup and steps panels"><figcaption>Their setup at a glance, and who did each step.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="send-back">
+  <div class="wrap">
+    <p class="kicker">Step 4</p>
+    <h2>Send it back with what to change</h2>
+    <div class="text">
+      <p>The box under <b>Or send it back with what to change</b> starts with every must-fix item already listed. Edit it into your own words, add anything else, and click <b>Send it back</b>.</p>
+      <ul>
+        <li>The owner gets an email with your notes.</li>
+        <li>Your notes appear at the top of their account check and setup pages, with a <b>Send it again</b> button.</li>
+        <li>The status becomes <b>Changes asked for</b>, and the account stays locked.</li>
+      </ul>
+      <p>When they send it again, you're emailed, the check re-runs by itself, and it returns to <b>To review</b>.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="img/a06-send-back.webp" width="2560" height="1720" loading="lazy" alt="Writing notes to send back"><figcaption>Notes start from the must-fix list.</figcaption></figure>
+      <figure><img src="img/a07-sent-back.webp" width="2560" height="1720" loading="lazy" alt="Status Changes asked for"><figcaption>Sent back. Your notes stay on the page for the next reviewer.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="approve">
+  <div class="wrap">
+    <p class="kicker">Step 5</p>
+    <h2>Approve it to open the account</h2>
+    <div class="text">
+      <p>Click <b>Approve and open the account</b>. If anything is still marked must fix, you're asked to confirm first.</p>
+      <ul>
+        <li>The account unlocks straight away.</li>
+        <li>The owner gets a <b>you're live</b> email.</li>
+        <li>Each person in the company gets the guided tour the first time they sign in.</li>
+        <li>The owner is tagged <code>eq-onboarded</code> in our GoHighLevel.</li>
+      </ul>
+      <p>You can approve a company that hasn't sent its setup yet, for example one we've set up with them on a call. The page shows how many steps they've done.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="img/a08-ready.webp" width="2560" height="1720" loading="lazy" alt="Setup sent again, everything checks out"><figcaption>Sent again with the margin fixed: everything checks out.</figcaption></figure>
+      <figure><img src="img/a09-approved.webp" width="2560" height="1720" loading="lazy" alt="Approved"><figcaption>Approved, with who approved it and when.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="track">
+  <div class="wrap">
+    <p class="kicker">Step 6</p>
+    <h2>Track every company from sign-up to live</h2>
+    <div class="text">
+      <p><b>Setups to review</b> is the running list: who's still setting up and how far they've got, who's waiting on us, who's waiting on changes, and who's live.</p>
+      <p>Our GoHighLevel follows the same progress, so follow-up workflows can run there. The owner is a contact tagged:</p>
+      <ul>
+        <li><code>eq-onboarding</code> once they start;</li>
+        <li><code>eq-onboarding-materials</code>, <code>eq-onboarding-labor</code> and so on, one for each step done;</li>
+        <li><code>eq-setup-sent</code> when they send it to us;</li>
+        <li><code>eq-onboarded</code> when we approve it.</li>
+      </ul>
+      <p>A company stuck on <b>Setting up</b> with a low step count is the one to call.</p>
+    </div>
+    <figure><img src="img/a10-queue-after.webp" width="2560" height="1720" loading="lazy" alt="Setups to review after approving"><figcaption>After approval, Summit Ridge Roofing moves down with the other approved accounts.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="ai">
+  <div class="wrap">
+    <p class="kicker">Step 7</p>
+    <h2>Choose the Claude model for reading paperwork and checking setups</h2>
+    <div class="text">
+      <p>Two AI tasks run during onboarding. Both are on <b>Platform → AI models</b>:</p>
+      <ul>
+        <li><b>Reading a new roofer's price documents:</b> runs when a roofer clicks <b>Read it</b> on the Materials or Labor step.</li>
+        <li><b>Checking a new roofer's setup:</b> runs once each time a setup is sent, or <b>Check again</b> is clicked.</li>
+      </ul>
+      <p>Both default to Claude Opus 5.5. Their cost shows under <b>Platform → AI usage</b>. Claude only suggests; it never changes a roofer's settings.</p>
+    </div>
+    <figure><img src="img/a11-ai-models.webp" width="2020" height="700" loading="lazy" alt="The two onboarding tasks on the AI Models page"><figcaption>The two onboarding tasks on the AI Models page.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="setup">
+  <div class="wrap">
+    <h2>Setting it up on Render</h2>
+    <div class="tbl">
+      <table class="stack">
+        <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Admin role</td><td>Each reviewer needs it to see Platform → Setups to review.</td></tr>
+          <tr><td><code>ONBOARDING_REVIEW_EMAIL</code></td><td>Optional. One address, or several separated by commas, for review emails. If it's not set, every platform admin gets them.</td></tr>
+          <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Lets Claude read uploaded paperwork and review setups. Without it, the test quotes and our checks still run.</td></tr>
+          <tr><td>Outgoing email</td><td><code>RESEND_API_KEY</code>, or the SMTP settings. Every email in this guide needs it.</td></tr>
+          <tr><td><code>EQ_GHL_TOKEN</code>, <code>EQ_GHL_LOCATION_ID</code></td><td>Turn on the GoHighLevel tags.</td></tr>
+          <tr><td>Stripe webhook</td><td>Must send <code>customer.subscription.created</code>, which triggers the roofer's setup-link email.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Screenshots show sample companies with example prices.</div></footer>
+
+</body>
+</html>
